@@ -6,6 +6,10 @@ services:
     image: 'jc21/nginx-proxy-manager:latest'
     restart: always
     hostname: reverse-proxy
+    # Send with BBR, like the host (ops/host-network.sh). A container keeps the congestion
+    # control it was created with, and every site this server serves is sent from here.
+    sysctls:
+      - net.ipv4.tcp_congestion_control=bbr
     ports:
       - '80:80'
       - '81:81'
