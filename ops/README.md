@@ -23,3 +23,14 @@ Checks only: `sudo python3 ops/health.py`.
 When an update needs a restart, `reboot-if-required.timer` restarts the server at 05:00 Shenzhen time (22:00 or 23:00 in Switzerland), the hour that suits both. The server's clock stays on UTC.
 
 After every restart, `after-restart.timer` runs `after-restart.sh` ten minutes after boot: the same `check-and-repair.sh` (health check, simple fixes, then Claude only if needed). Its result shows on the hub too (`/home/sagan/hub/data/after-restart.json`).
+
+## Host network tuning (one-off)
+
+`ops/host-network.sh`, run once as root, makes this server send with BBR instead of the Linux
+default. It matters when the owner is far away: on a path that loses packets for reasons other
+than congestion, the default reads every loss as a full pipe and slows to a crawl. Measured from
+China on 2026-12-03, at the same load, 20 MB over SSH took 52 seconds before and 8.8 seconds after.
+
+    sudo bash ops/host-network.sh
+
+It keeps working after a restart (`/etc/sysctl.d/95-network-tuning.conf`). The script says how to undo it.
