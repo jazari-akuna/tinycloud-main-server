@@ -9,6 +9,8 @@ services:
   nextcloud:
     image: nextcloud:apache
     restart: always
+    sysctls:
+      - net.ipv4.tcp_congestion_control=bbr
     hostname: nextcloud
     links: 
       - nc_db
@@ -22,6 +24,8 @@ services:
   nc_db:
     image: mariadb:12.3
     restart: always
+    sysctls:
+      - net.ipv4.tcp_congestion_control=bbr
     hostname: nextcloud-db
     volumes:
       - nextcloud-db:/var/lib/mysql
@@ -33,10 +37,14 @@ services:
 
   redis:
     restart: always
+    sysctls:
+      - net.ipv4.tcp_congestion_control=bbr
     image: redis
 
   collabora:
     restart: always
+    sysctls:
+      - net.ipv4.tcp_congestion_control=bbr
     image: collabora/code
     expose:
       - 9980

@@ -3,6 +3,8 @@ services:
     build: .
     container_name: sso-admin
     restart: unless-stopped
+    sysctls:
+      - net.ipv4.tcp_congestion_control=bbr
     environment:
       USERS_FILE: /data/users.yml
       AUTHELIA_URL: http://authelia:9091

@@ -4,6 +4,8 @@ services:
     container_name: jellyfin
     hostname: jellyfin
     restart: unless-stopped
+    sysctls:
+      - net.ipv4.tcp_congestion_control=bbr
     volumes:
       - jelly_config:/config
       - jelly_cache:/cache

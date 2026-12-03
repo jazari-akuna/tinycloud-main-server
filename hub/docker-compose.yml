@@ -3,6 +3,8 @@ services:
     build: .
     container_name: hub
     restart: unless-stopped
+    sysctls:
+      - net.ipv4.tcp_congestion_control=bbr
     environment:
       HUB_DATA: /data
       AUTHELIA_URL: http://authelia:9091

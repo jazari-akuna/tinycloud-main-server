@@ -3,6 +3,8 @@ services:
     image: authelia/authelia:4.39
     container_name: authelia
     restart: unless-stopped
+    sysctls:
+      - net.ipv4.tcp_congestion_control=bbr
     volumes:
       - ./configuration.yml:/config/configuration.yml:ro
       - ${AUTHELIA_DATA:-/home/sagan/authelia/data}:/data
